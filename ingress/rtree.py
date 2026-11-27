@@ -93,7 +93,7 @@ class NodeData:  # pylint: disable=missing-class-docstring,too-few-public-method
     projected_coords = attr.ib(init=False, default=None)
     # We use a set for guids because we may have two portals at the same
     # latlng.
-    guids = attr.ib(init=False, default=attr.Factory(set))
+    guids: set[str] = attr.ib(init=False, default=attr.Factory(set))
 
 
 def _closest_point(target, points):
